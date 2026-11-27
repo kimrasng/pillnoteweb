@@ -8,15 +8,14 @@ import NotificationScreen, {
 } from "./NotificationScreen";
 import { getTypingState } from "./typing";
 import { useLocale } from "./LocaleProvider";
-import { useEffect } from "react";
-import NativeRaster, { warmRasterFrames } from "./NativeRaster";
+import { memo } from "react";
+import NativeRaster from "./NativeRaster";
 import TouchIndicator from "./TouchIndicator";
-import { sampleNativeClip } from "./native";
 import DoseCheckFeedback from "./DoseCheckFeedback";
 
 const clip = ([top, right, bottom, left]: number[], radius = 0) =>
   `inset(${(top / 844) * 100}% ${(right / 390) * 100}% ${(bottom / 844) * 100}% ${(left / 390) * 100}%${radius ? ` round ${(radius / 390) * 100}cqw` : ""})`;
-function Screen({
+const Screen = memo(function Screen({
   image,
   now,
   label = "",
@@ -52,7 +51,7 @@ function Screen({
       <CaptureDates image={image} now={now} />
     </>
   );
-}
+});
 export default function PhoneFilm({
   scene,
   progress,
@@ -72,16 +71,6 @@ export default function PhoneFilm({
 }) {
   const { copy } = useLocale();
   const now = useCurrentDate();
-  useEffect(() => {
-    warmRasterFrames(
-      [...scene.frames, ...(nextScene?.frames ?? [])]
-        .filter(({ image }) => !notificationScreens.has(image))
-        .map(({ image }) => ({
-          image: `/images/app/${image}.png`,
-          date: image,
-        })),
-    );
-  }, [scene.id, nextScene?.id]);
   const film = getFilmState(
     scene,
     progress,
@@ -89,24 +78,6 @@ export default function PhoneFilm({
     nextScene,
     transition,
   );
-  // Begin warming the next action during its still hold, before the gesture.
-  const upcomingIndex = scene.frames.findIndex((frame) => frame.at > progress);
-  const upcomingFrom =
-    upcomingIndex < 0
-      ? scene.frames.at(-1)!
-      : scene.frames[Math.max(0, upcomingIndex - 1)];
-  const upcomingTo =
-    upcomingIndex < 0 ? nextScene?.frames[0] : scene.frames[upcomingIndex];
-  useEffect(() => {
-    if (reducedMotion || !upcomingTo || film.transition > 0) return;
-    const sample = sampleNativeClip(upcomingFrom.image, upcomingTo.image, 0);
-    if (sample) warmRasterFrames(sample.neighbors);
-  }, [
-    upcomingFrom.image,
-    upcomingTo?.image,
-    reducedMotion,
-    film.transition > 0,
-  ]);
   const displayScene = film.transition >= 0.5 && nextScene ? nextScene : scene;
   const label = screenLabel ?? copy.scenes[displayScene.id].label;
   const typing =

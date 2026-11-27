@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { playbackRasterReady } from "../src/playbackRaster.ts";
-import { loadRasterFrame, getDecodedFrame } from "../src/rasterFrames.ts";
+import {
+  loadRasterFrame,
+  getDecodedFrame,
+  warmRasterFrames,
+} from "../src/rasterFrames.ts";
 import { getChapterStart, getChapterScreens } from "../src/scroll.ts";
 import { scenes } from "../src/story.ts";
 
@@ -24,6 +28,23 @@ test("cold native transition waits for decoding; cached frame is immediately rea
   for (const image of requests) decodes.get(image).resolve();
   await Promise.resolve();
   assert.equal(playbackRasterReady(position), true);
+  for (const decode of decodes.values()) decode.resolve();
+  await Promise.resolve();
+});
+
+test("autoplay advances past a late intermediate capture but waits for the destination", async () => {
+  const chapter = 1;
+  const next = scenes[chapter].frames[2];
+  const start = getChapterStart(chapter);
+  const length = getChapterScreens(chapter);
+  const during = start + length * (next.at - next.duration / 2);
+  const destination = start + length * next.at;
+
+  assert.equal(playbackRasterReady(during, "autoplay"), true);
+  assert.equal(playbackRasterReady(destination, "autoplay"), false);
+  decodes.get(`/images/app/${next.image}.png`).resolve();
+  await Promise.resolve();
+  assert.equal(playbackRasterReady(destination, "autoplay"), true);
 });
 
 test("failed assets do not permanently trap the input controller or retry every frame", async () => {
@@ -33,6 +54,26 @@ test("failed assets do not permanently trap the input controller or retry every 
   await Promise.resolve();
   await Promise.resolve();
   assert.equal(playbackRasterReady(position), true);
+});
+
+test("lookahead does not start another batch until decode slots free up", async () => {
+  const frames = Array.from({ length: 30 }, (_, i) => ({
+    image: `lookahead-${i}`,
+    date: "home",
+  }));
+  warmRasterFrames(frames);
+  const firstBatch = frames.filter(({ image }) => decodes.has(image));
+  assert.ok(firstBatch.length > 0 && firstBatch.length < frames.length);
+  warmRasterFrames(frames.slice(firstBatch.length));
+  assert.equal(frames.filter(({ image }) => decodes.has(image)).length, firstBatch.length);
+
+  const [{ image }] = firstBatch;
+  decodes.get(image).resolve();
+  await Promise.resolve();
+  warmRasterFrames(frames.slice(firstBatch.length));
+  assert.equal(frames.filter(({ image }) => decodes.has(image)).length, firstBatch.length + 1);
+  for (const frame of frames) decodes.get(frame.image)?.resolve();
+  await Promise.resolve();
 });
 
 test("rolling decode cache stays bounded and deduplicates pending requests", async () => {

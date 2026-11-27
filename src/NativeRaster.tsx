@@ -4,13 +4,12 @@ import CaptureDates from "./CaptureDates";
 import { createRasterQueue } from "./rasterQueue";
 
 import {
+  canLoadRasterFrame,
   getDecodedFrame,
   loadRasterFrame,
-  warmRasterFrames,
 } from "./rasterFrames";
-export { warmRasterFrames } from "./rasterFrames";
 
-type RasterFrame = NativeFrame & { clipId: string };
+type RasterFrame = NativeFrame & { clipId: string; index: number };
 type ReadyFrame = { frame: RasterFrame; image: HTMLImageElement };
 
 export default function NativeRaster({
@@ -35,28 +34,37 @@ export default function NativeRaster({
       queue.cancel();
       return;
     }
-    // A new clip starts from its own endpoint, never a stale canvas from a
-    // different clip. This fallback is also decoded before any paint.
-    if (
-      ready?.frame.clipId !== sample.id &&
-      !getDecodedFrame(sample.frame.image)
-    ) {
-      const from = sample.neighbors[0];
-      const image = getDecodedFrame(from.image);
-      if (image) setReady({ frame: { ...from, clipId: sample.id }, image });
+    if (!getDecodedFrame(sample.frame.image)) {
+      const firstNeighbor = Math.max(0, sample.index - 4);
+      // Keep the closest decoded earlier capture while a frame is loading.
+      for (let index = sample.index - 1; index >= firstNeighbor; index--) {
+        if (ready?.frame.clipId === sample.id && ready.frame.index === index)
+          break;
+        const frame = sample.neighbors[index - firstNeighbor + 1];
+        const image = getDecodedFrame(frame.image);
+        if (image) {
+          setReady({ frame: { ...frame, clipId: sample.id, index }, image });
+          break;
+        }
+      }
     }
-    queue.select({ ...sample.frame, clipId: sample.id });
-    warmRasterFrames(sample.neighbors);
+    if (canLoadRasterFrame(sample.frame.image))
+      queue.select({ ...sample.frame, clipId: sample.id, index: sample.index });
     return () => queue.cancel();
-  }, [queue, sample?.id, sample?.frame.image, sample?.frame.date]);
+  }, [queue, sample?.id, sample?.index, sample?.frame.image, sample?.frame.date]);
+  const image = ready?.image;
   useLayoutEffect(() => {
-    if (ready)
+    if (image)
       canvas.current
         ?.getContext("2d", { alpha: false })
-        ?.drawImage(ready.image, 0, 0, 780, 1688);
-  }, [ready]);
+        ?.drawImage(image, 0, 0, 780, 1688);
+  }, [image]);
   const displayed =
-    sample && ready?.frame.clipId === sample.id ? ready.frame : null;
+    sample &&
+    ready?.frame.clipId === sample.id &&
+    ready.frame.index <= sample.index
+      ? ready.frame
+      : null;
   return (
     <div
       className="native-raster"

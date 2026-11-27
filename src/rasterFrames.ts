@@ -4,7 +4,15 @@ import type { NativeFrame } from "./native.ts";
 const decoded = new Map<string, HTMLImageElement>();
 const pending = new Map<string, Promise<HTMLImageElement>>();
 const MAX_DECODED = 24;
+const MAX_PREFETCH = 6;
 const failed = new Set<string>();
+
+export function canLoadRasterFrame(image: string) {
+  return (
+    !failed.has(image) &&
+    (decoded.has(image) || pending.has(image) || pending.size < MAX_PREFETCH)
+  );
+}
 
 export function loadRasterFrame(frame: NativeFrame) {
   const cached = decoded.get(frame.image);
@@ -43,8 +51,12 @@ export function rasterFrameSettled(image: string) {
   return decoded.has(image) || failed.has(image);
 }
 
-export function warmRasterFrames(frames: NativeFrame[]) {
-  for (const frame of frames)
-    if (!failed.has(frame.image))
-      void Promise.resolve(loadRasterFrame(frame)).catch(() => {});
+export function warmRasterFrames(frames: readonly NativeFrame[]) {
+  for (const frame of frames) {
+    if (pending.size >= MAX_PREFETCH) break;
+    if (rasterFrameSettled(frame.image) || pending.has(frame.image)) continue;
+    void Promise.resolve(loadRasterFrame(frame)).catch(() => {
+      // The cache records failed URLs and won't warm them again.
+    });
+  }
 }

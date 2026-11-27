@@ -34,6 +34,7 @@ export default function DemoPlayer({
     loop,
     initialTime,
     playbackRate,
+    trackTime: controls && full,
   });
   const stage = useRef<HTMLDivElement>(null);
   const pickerHintId = useId();

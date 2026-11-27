@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { sampleDemo, type DemoTimeline } from "./demo";
-import { playbackRasterReady } from "./playbackRaster";
+import { playbackRasterReady, warmDemoPlayback } from "./playbackRaster";
 
 export default function useDemoPlayback(
   demo: DemoTimeline,
@@ -9,15 +9,18 @@ export default function useDemoPlayback(
     loop = false,
     initialTime = 0,
     playbackRate = 1,
+    trackTime = false,
   }: {
     enabled?: boolean;
     loop?: boolean;
     initialTime?: number;
     playbackRate?: number;
+    trackTime?: boolean;
   } = {},
 ) {
   const container = useRef<HTMLDivElement>(null);
   const elapsed = useRef(initialTime);
+  const readyPosition = useRef<number | undefined>(undefined);
   const [time, setTime] = useState(initialTime);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -57,6 +60,7 @@ export default function useDemoPlayback(
     if (!playing) return;
     let frame = 0;
     let previous: number | null = null;
+    let warmedAt = -Infinity;
     const tick = (now: number) => {
       const delta = previous === null ? 0 : Math.min(32, now - previous);
       previous = now;
@@ -64,17 +68,26 @@ export default function useDemoPlayback(
         demo.duration,
         elapsed.current + delta * playbackRate,
       );
-      if (playbackRasterReady(sampleDemo(demo, nextTime))) {
-        elapsed.current = nextTime;
-        if (nextTime >= demo.duration && loop) elapsed.current = 0;
-        setTime(elapsed.current);
+      const nextPosition = sampleDemo(demo, nextTime);
+      const positionChanged = nextPosition !== readyPosition.current;
+      if (!positionChanged || playbackRasterReady(nextPosition, "autoplay")) {
+        readyPosition.current = nextPosition;
+        const complete = nextTime >= demo.duration;
+        elapsed.current = complete && loop ? 0 : nextTime;
+        // The clock advances through holds without repainting the same scene.
+        if (positionChanged || trackTime || complete) setTime(elapsed.current);
+      }
+      if (now - warmedAt >= 80) {
+        warmedAt = now;
+        warmDemoPlayback(demo, elapsed.current, playbackRate, loop);
       }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [demo, playing, loop, playbackRate]);
+  }, [demo, playing, loop, playbackRate, trackTime]);
   function seek(nextTime: number) {
+    readyPosition.current = undefined;
     elapsed.current = Math.max(0, Math.min(demo.duration, nextTime));
     setTime(elapsed.current);
   }

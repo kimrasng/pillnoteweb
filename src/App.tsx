@@ -22,12 +22,15 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
 export default function App() {
   const { copy, locale } = useLocale();
   const mobileMenu = useRef<HTMLDetailsElement>(null);
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
+  const [scrolled, setScrolled] = useState(false);
+  const [copyrightYear, setCopyrightYear] = useState<number>();
   function closeMenu() {
     if (mobileMenu.current) mobileMenu.current.open = false;
   }
   useEffect(() => {
     const updateScroll = () => setScrolled(window.scrollY > 24);
+    updateScroll();
+    setCopyrightYear(new Date().getFullYear());
     window.addEventListener("scroll", updateScroll, { passive: true });
     return () => window.removeEventListener("scroll", updateScroll);
   }, []);
@@ -233,7 +236,7 @@ export default function App() {
             />
           </nav>
           <span className="footer-copyright">
-            © {new Date().getFullYear()} PillNote
+            © {copyrightYear ? `${copyrightYear} ` : ""}PillNote
           </span>
         </div>
       </footer>

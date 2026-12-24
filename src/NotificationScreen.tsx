@@ -1,4 +1,10 @@
-import { LockKeyhole, LockKeyholeOpen, Flashlight, Camera } from "lucide-react";
+import {
+  LockKeyhole,
+  LockKeyholeOpen,
+  Flashlight,
+  Camera,
+  Pill,
+} from "lucide-react";
 import type { CSSProperties } from "react";
 import { useLocale } from "./LocaleProvider";
 
@@ -52,9 +58,9 @@ export default function NotificationScreen({
       </div>
       <div className="lock-heading">
         <p>{date}</p>
-        <strong>{guardian ? "8:30" : "8:00"}</strong>
+        <strong>{guardian ? "8:30" : "7:45"}</strong>
       </div>
-      {notified && (
+      {notified && guardian && (
         <div className="lock-notification">
           <div className="lock-notification-copy">
             <div className="notification-sender">
@@ -64,9 +70,20 @@ export default function NotificationScreen({
               </span>
               <small>{text.now}</small>
             </div>
-            <strong>{guardian ? text.guardianTitle : text.doseTitle}</strong>
-            <p>{guardian ? text.guardianBody : text.doseBody}</p>
+            <strong>{text.guardianTitle}</strong>
+            <p>{text.guardianBody}</p>
           </div>
+        </div>
+      )}
+      {notified && !guardian && (
+        <div className="lock-notification live-activity">
+          <Pill aria-hidden="true" />
+          <div className="live-activity-copy">
+            <strong>{text.doseTitle}</strong>
+            <p>{text.doseBody}</p>
+            <small>{text.doseHint}</small>
+          </div>
+          <time className="live-activity-timer">14:52</time>
         </div>
       )}
       <div className="lock-controls" aria-hidden="true">

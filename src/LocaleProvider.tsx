@@ -116,7 +116,7 @@ export function LocaleProvider({
   children: ReactNode;
   page?: "home" | "privacy";
 }) {
-  const [locale, updateLocale] = useState(initialLocale);
+  const [locale, updateLocale] = useState<Locale>("ko");
   const [phase, setPhase] = useState<"idle" | "leaving" | "entering">("idle");
   const pendingLocale = useRef<Locale | null>(null);
   const readingPosition = useRef<ReadingPosition | null>(null);
@@ -124,11 +124,19 @@ export function LocaleProvider({
     undefined,
   );
   const copy = translations[locale];
+  useLayoutEffect(() => {
+    updateLocale(initialLocale());
+  }, []);
   function commitLocale(next: Locale) {
     // Capture at the actual text swap, so scrolling during the wipe stays native.
     readingPosition.current = captureReadingPosition();
     window.dispatchEvent(new Event("pillnote:navigation-start"));
     updateLocale(next);
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, next);
+    } catch {
+      // Switching still works when browser storage is unavailable.
+    }
   }
   function setLocale(next: Locale) {
     if (pendingLocale.current === next) return;
@@ -203,11 +211,6 @@ export function LocaleProvider({
     document
       .querySelector('meta[property="og:description"]')
       ?.setAttribute("content", pageDescription);
-    try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, locale);
-    } catch {
-      // Switching still works when browser storage is unavailable.
-    }
   }, [locale, copy, page]);
   return (
     <LocaleContext.Provider value={{ locale, setLocale, copy }}>

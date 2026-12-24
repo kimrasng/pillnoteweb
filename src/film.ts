@@ -31,7 +31,6 @@ export type FilmState = {
   backgroundImage: string;
   native: NativeSample | null;
   touches: TouchPose[];
-  doseProgress: number | null;
   unlockProgress: number;
 };
 export function clampProgress(progress: number): number {
@@ -188,8 +187,6 @@ export function getFilmState(
     dominantImage: frames[dominantFrame]?.image ?? "",
     frames,
     native,
-    doseProgress:
-      native?.id === "home--home-taken" ? native.postTouchProgress : null,
     unlockProgress: to?.motion === "unlock" ? blend : 0,
     touches: reducedMotion
       ? []

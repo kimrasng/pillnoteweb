@@ -1,7 +1,5 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import { LocaleProvider } from "./LocaleProvider";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { HomeApp } from "./HomeApp";
 import "./styles.css";
 import "./design-system.css";
 import "./landing.css";
@@ -15,10 +13,6 @@ if (import.meta.env.DEV) {
 // restoration could otherwise overwrite the anchor after a language change.
 history.scrollRestoration = window.location.hash ? "manual" : "auto";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <LocaleProvider>
-      <App />
-    </LocaleProvider>
-  </React.StrictMode>,
-);
+const root = document.getElementById("root");
+if (root?.firstElementChild) hydrateRoot(root, <HomeApp />);
+else if (root) createRoot(root).render(<HomeApp />);

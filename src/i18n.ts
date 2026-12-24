@@ -26,8 +26,8 @@ type SiteCopy = {
     features: string;
     scroll: string;
   };
-  scenes: Record<SceneId, SceneText>;
   about: { label: string; title: string; description: string; contact: string };
+  scenes: Record<SceneId, SceneText>;
   faqs: {
     question: string;
     answer: string;
@@ -45,6 +45,7 @@ type SiteCopy = {
     doseTitle: string;
     guardianBody: string;
     doseBody: string;
+    doseHint: string;
     swipe: string;
   };
 };
@@ -56,9 +57,9 @@ export function resolveLocale(value: string | null): Locale {
 
 export const translations: Record<Locale, SiteCopy> = {
   ko: {
-    pageTitle: "PillNote — 복약 관리도 간편하게",
+    pageTitle: "복약 관리 앱 PillNote | 복용 알림·기록",
     pageDescription:
-      "정기적으로 약을 챙기는 사람과 보호자를 위한 복약 관리 앱. 복용 일정과 기록, 약 관리, 알림과 보호자 연결을 실제 앱 화면으로 확인하세요.",
+      "PillNote는 복용 시간 알림, 복용 기록, 보호자 연결을 지원하는 Android 복약 관리 앱입니다. 실제 앱 화면과 APK 설치 방법을 확인하세요.",
     skip: "주요 기능으로 이동",
     navigation: "웹 메뉴",
     language: "언어",
@@ -163,19 +164,20 @@ export const translations: Record<Locale, SiteCopy> = {
     notification: {
       example: "휴대폰 알림 도착 예시",
       guardianExample: "보호자의 휴대폰에 도착한 복약 확인 알림 예시",
-      doseExample: "복용 시간에 도착한 휴대폰 알림 예시",
+      doseExample: "복용 15분 전 iPhone 잠금 화면의 실시간 현황 예시",
       now: "지금",
       guardianTitle: "PillNote 복약 확인 알림",
-      doseTitle: "PillNote 복용 시간 알림",
+      doseTitle: "곧 약을 복용할 시간이에요",
       guardianBody: "보호 중인 사용자의 복약 상태를 확인해주세요.",
-      doseBody: "08:00 복용할 약이 1개 있어요. 오늘 일정을 확인해주세요.",
+      doseBody: "복용할 약 1개 · 오전 8:00",
+      doseHint: "PillNote에서 복용을 기록해 주세요.",
       swipe: "위로 쓸어올려서 열기",
     },
   },
   en: {
-    pageTitle: "PillNote — Medication made simple",
+    pageTitle: "PillNote Medication Management App | Reminders & Dose Records",
     pageDescription:
-      "A medication management app for people taking regular medication and their caregivers. Explore schedules, records, medications, reminders and caregiver connections through real app screens.",
+      "PillNote is an Android medication management app for dose reminders, dose records, and caregiver connections. See the app in action and learn how to install the APK.",
     skip: "Skip to features",
     navigation: "Main navigation",
     language: "Language",
@@ -283,13 +285,14 @@ export const translations: Record<Locale, SiteCopy> = {
     notification: {
       example: "Phone notification example",
       guardianExample: "Dose check-in notification on a caregiver's phone",
-      doseExample: "Scheduled dose reminder on a phone",
+      doseExample: "Live Activity on the iPhone lock screen 15 minutes before a dose",
       now: "now",
       guardianTitle: "PillNote dose check-in",
-      doseTitle: "PillNote dose reminder",
+      doseTitle: "Time to take your medication soon",
       guardianBody:
         "Please check the medication status of the person you care for.",
-      doseBody: "1 medication is scheduled for 08:00. Check today's schedule.",
+      doseBody: "1 medication · 8:00 AM",
+      doseHint: "Record your dose in PillNote.",
       swipe: "Swipe up to open",
     },
   },

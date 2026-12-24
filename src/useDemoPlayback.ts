@@ -24,14 +24,14 @@ export default function useDemoPlayback(
   const [time, setTime] = useState(initialTime);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [pageVisible, setPageVisible] = useState(!document.hidden);
-  const [reducedMotion, setReducedMotion] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [pageVisible, setPageVisible] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const motionChange = () => setReducedMotion(media.matches);
     const pageChange = () => setPageVisible(!document.hidden);
+    motionChange();
+    pageChange();
     const observer = new IntersectionObserver(
       ([entry]) =>
         setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.2),

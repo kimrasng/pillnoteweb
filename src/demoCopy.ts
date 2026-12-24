@@ -3,7 +3,7 @@ export const demoTranslations = {
     heroLead: "매일 챙기는 약,",
     heroTitle: "이제 더 간편하게.",
     heroDescription:
-      "복용 시간 알림부터 하루의 복용 기록까지, PillNote에서 한눈에 관리하세요.",
+      "복용 시간 알림부터 하루의 복용 기록까지, Android 복약 관리 앱 PillNote에서 한눈에 관리하세요.",
     eyebrow: "복약 관리도 간편하게. PillNote",
     allTour: "사용 과정 살펴보기",
     tourTitle: "처음 등록부터, 매일의 복용까지.",
@@ -21,7 +21,7 @@ export const demoTranslations = {
     heroLead: "Your daily medication,",
     heroTitle: "made easier.",
     heroDescription:
-      "Keep dose reminders and medication records together in PillNote.",
+      "Keep dose reminders and dose records together in PillNote, a medication management app for Android.",
     eyebrow: "Medication made simple. PillNote",
     allTour: "Explore the app",
     tourTitle: "From your first medication to your daily routine.",

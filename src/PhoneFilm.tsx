@@ -11,7 +11,6 @@ import { useLocale } from "./LocaleProvider";
 import { memo } from "react";
 import NativeRaster from "./NativeRaster";
 import TouchIndicator from "./TouchIndicator";
-import DoseCheckFeedback from "./DoseCheckFeedback";
 
 const clip = ([top, right, bottom, left]: number[], radius = 0) =>
   `inset(${(top / 844) * 100}% ${(right / 390) * 100}% ${(bottom / 844) * 100}% ${(left / 390) * 100}%${radius ? ` round ${(radius / 390) * 100}cqw` : ""})`;
@@ -98,7 +97,7 @@ export default function PhoneFilm({
     : 1 - lockWeight;
   const statusTime =
     displayScene.id === "alarm"
-      ? "8:00"
+      ? "7:45"
       : displayScene.id === "guardian"
         ? "8:30"
         : "9:41";
@@ -171,9 +170,6 @@ export default function PhoneFilm({
                 ),
             )}
             <NativeRaster sample={film.native} now={now} />
-            {film.doseProgress !== null && (
-              <DoseCheckFeedback progress={film.doseProgress} />
-            )}
             {film.shade > 0 && (
               <div
                 className="film-shade"

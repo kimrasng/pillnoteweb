@@ -1,9 +1,9 @@
 import { Download } from "lucide-react";
 import { TextLink } from "./components";
-import DemoPlayer from "./DemoPlayer";
-import { fullDemo } from "./demo";
 import { demoTranslations } from "./demoCopy";
 import { LocaleText, useLocale } from "./LocaleProvider";
+import { showcaseManifest } from "./showcase";
+import ShowcasePlayer from "./ShowcasePlayer";
 
 export default function LandingHero() {
   const { locale, copy } = useLocale();
@@ -14,12 +14,8 @@ export default function LandingHero() {
       tabIndex={-1}
       aria-labelledby="hero-title"
     >
-      <DemoPlayer
-        demo={fullDemo}
-        full
-        loop
-        controls={false}
-        playbackRate={1.2}
+      <ShowcasePlayer
+        manifest={showcaseManifest}
         intro={
           <div className="hero-copy">
             <p className="hero-platform">

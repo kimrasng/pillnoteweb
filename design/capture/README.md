@@ -1,5 +1,11 @@
 # PillNote 실제 앱 화면 캡처
 
+현재 캡처는 모바일 저장소의 `test/showcase/`에서 생성합니다. 이 디렉터리는 이전 프레임 기반 데모의 자료입니다. 현재 재촬영 절차는 [웹 README](../../README.ko.md#쇼케이스-동기화)에 있습니다.
+
+## 2026-12-07: 개편된 앱 UI로 전체 재촬영
+
+앱의 새 홈·내 약 상자·약 검색·복용 시간 설정·보호자 연결·주변 약국 화면을 실제 Flutter 렌더로 다시 촬영했다. `capture_pushalarm.dart`, `capture_distanc.dart`는 현재 앱의 `pushalarm.dart`, `distanc.dart`에서 API/session/push 주입(생성자 인자)과 서울역 초기 중심만 바꿔 다시 만든 사본이다. 시작일 라벨은 `2026년 12월 7일부터 …` 형식이 되어 캡처가 `suffix`를 함께 기록하고 웹이 방문자의 오늘 날짜로 치환한다. 새 홈은 복용 체크 전환이 Flutter 프레임에 포함되므로 옛 레이아웃 좌표에 맞춰 만든 `DoseCheckFeedback` 덧그림은 제거했다. 24개 클립·984개 샘플·538개 무손실 WebP. 재촬영 순서: `website_motion_test.dart` → `website_showcase_motion_test.dart` → `website_drug_info_test.dart` → `encode_native.py`.
+
 ## 2026-10-14: 보호자 초대 입력 힌트
 
 실제 앱의 보호자 초대 이메일 힌트를 `example@example.com`, 이름 힌트를 `예: 홍길동`으로 지정했다. 힌트는 연한 회색 `#92949E`이며 입력한 텍스트는 기존 진한 색을 유지한다. floatingLabelBehavior.always로 입력 전에도 라벨과 힌트를 함께 표시한다. `capture_pushalarm.dart`에 같은 수정을 반영하고, 팝업 열기·포커스·이메일/이름 입력·팝업 닫기의 실제 Flutter 프레임을 다시 촬영했다. main 캡처 테스트 1개(00:47), showcase 캡처 테스트 1개(00:40) 통과. showcase는 두 힌트의 존재, 색상, floating label 설정을 검증한다. 임시 복사한 테스트 5개는 보관본과 바이트 일치를 확인한 뒤 제거했다. 이메일 입력 전 400ms 대기는 웹 재생 시계에서 그대로 유지한다.

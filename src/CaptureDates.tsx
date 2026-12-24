@@ -17,7 +17,8 @@ type CaptureLabel = DateLabel & {
 };
 
 export function useCurrentDate() {
-  const [now, setNow] = useState(() => new Date());
+  // Match the demo's capture date during prerender and the first client render.
+  const [now, setNow] = useState(() => new Date(2026, 9, 12, 9, 41));
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     // Only calendar/reminder text follows the clock. Film playback stays scroll driven.

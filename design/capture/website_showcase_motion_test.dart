@@ -106,7 +106,7 @@ void main() {
     await motion.record(tester, 'home-taken', 'guardian-settings', () async {}, pressTarget: find.descendant(of: find.byType(NavigationBar), matching: find.text('설정')));
     await motion.record(tester, 'guardian-settings', 'guardian-base', () async {
       tester.state<NavigatorState>(find.byType(Navigator).first).push(MaterialPageRoute<void>(builder: (_) => Pushalarm(apiClient: ownerApi, sessionStore: owner, notifications: ownerPush)));
-    }, pressTarget: find.text('보호자 연결'), overridePress: true);
+    }, pressTarget: find.text('보호자 연결').last, overridePress: true);
     capture.reportPoint(tester, 'guardian.open', find.text('보호자 초대'));
     await motion.record(tester, 'guardian-base', 'guardian-invite-empty', () async {}, pressTarget: find.text('보호자 초대'), milliseconds: 480);
     expect(find.text('example@example.com'), findsOneWidget);
@@ -170,7 +170,7 @@ void main() {
     await motion.record(tester, 'guardian-accepted', 'guardian-linked', () async {
       tester.state<NavigatorState>(find.byType(Navigator).first).push(MaterialPageRoute<void>(builder: (_) => Pushalarm(apiClient: ownerApi, sessionStore: owner, notifications: ownerPush)));
     });
-    expect(find.text('연결됨 · 알림 켜짐'), findsOneWidget);
+    expect(find.textContaining('연결됨'), findsOneWidget);
     await capture.capture(tester, 'guardian-linked');
     final inkWarning = tester.takeException();
     if (inkWarning != null) expect(inkWarning.toString(), contains('ListTile background color or ink splashes may be invisible'));

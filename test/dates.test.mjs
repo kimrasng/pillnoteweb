@@ -30,6 +30,16 @@ test("schedule and registration start dates use the viewer's local date", () => 
   );
 });
 
+test("start dates keep the app's date format and trailing text", () => {
+  assert.equal(
+    formatCaptureDate(
+      { kind: "start", offset: 0, suffix: " · 계속 복용" },
+      new Date(2028, 0, 1),
+    ),
+    "2028년 1월 1일부터 · 계속 복용",
+  );
+});
+
 test("the next reminder follows the actual sample schedule and rolls over at its time", () => {
   const label = { kind: "next", offset: 0, times: [13] };
   assert.equal(

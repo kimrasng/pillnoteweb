@@ -2,6 +2,7 @@ export type DateLabel = {
   kind: string;
   offset: number;
   times?: number[];
+  suffix?: string;
 };
 
 export function dateKey(date: Date): string {
@@ -19,7 +20,10 @@ export function formatCaptureDate(label: DateLabel, now: Date): string {
   if (label.kind === "day") return String(day.getDate());
   if (label.kind === "weekday")
     return ["일", "월", "화", "수", "목", "금", "토"][day.getDay()];
-  if (label.kind === "start") return `${dateKey(day)}부터 · 종료일 없이`;
+  if (label.kind === "start")
+    return label.suffix === undefined
+      ? `${dateKey(day)}부터 · 종료일 없이`
+      : `${day.getFullYear()}년 ${day.getMonth() + 1}월 ${day.getDate()}일부터${label.suffix}`;
   const hours = label.times ?? [13];
   const next =
     hours

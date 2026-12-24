@@ -112,7 +112,7 @@
     "touches": [
       {
         "x": 197.0,
-        "y": 534.1332030296326,
+        "y": 654.5249996185303,
         "startIndex": 0,
         "releaseIndex": 5,
         "endIndex": 14
@@ -162,7 +162,7 @@
     "touches": [
       {
         "x": 204.0,
-        "y": 474.0,
+        "y": 418.0,
         "startIndex": 0,
         "releaseIndex": 5,
         "endIndex": 14
@@ -289,14 +289,14 @@
     "touches": [
       {
         "x": 195.0,
-        "y": 375.0,
+        "y": 361.125,
         "startIndex": 0,
         "releaseIndex": 5,
         "endIndex": 15
       },
       {
         "x": 195.0,
-        "y": 459.0,
+        "y": 459.875,
         "startIndex": 80,
         "releaseIndex": 85,
         "endIndex": 95
@@ -353,7 +353,7 @@
     "touches": [
       {
         "x": 273.171875,
-        "y": 546.0,
+        "y": 560.75,
         "startIndex": 0,
         "releaseIndex": 5,
         "endIndex": 14
@@ -463,7 +463,7 @@
     "touches": [
       {
         "x": 308.171875,
-        "y": 687.0,
+        "y": 739.0,
         "startIndex": 0,
         "releaseIndex": 5,
         "endIndex": 14
@@ -667,8 +667,8 @@
     "pressReleaseIndex": 5,
     "touches": [
       {
-        "x": 175.0,
-        "y": 258.0,
+        "x": 82.234375,
+        "y": 322.5,
         "startIndex": 0,
         "releaseIndex": 5,
         "endIndex": 14

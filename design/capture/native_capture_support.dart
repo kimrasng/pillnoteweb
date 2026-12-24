@@ -285,7 +285,9 @@ Future<void> saveBoundary(WidgetTester tester, String name) async {
     String? kind;
     int offset = 0;
     if (RegExp(r'^\d{4}년 \d{1,2}월$').hasMatch(text)) kind = 'month';
-    if (RegExp(r'^\d{4}-\d{2}-\d{2}부터').hasMatch(text)) kind = 'start';
+    String? suffix;
+    final startMatch = RegExp(r'^\d{4}년 \d{1,2}월 \d{1,2}일부터(.*)$').firstMatch(text);
+    if (startMatch != null) { kind = 'start'; suffix = startMatch[1]; }
     if (text.startsWith('다음 알림 · ')) kind = 'next';
     element.visitAncestorElements((ancestor) {
       final parent = ancestor.widget;
@@ -312,6 +314,7 @@ Future<void> saveBoundary(WidgetTester tester, String name) async {
     final color = style.color ?? Colors.black;
     labels.add({
       'kind': kind, 'offset': offset,
+      if (suffix != null) 'suffix': suffix,
       if (kind == 'next') 'times': name == 'registered' ? [8] : [8, 20],
       'x': rect.left, 'y': rect.top, 'width': rect.width, 'height': rect.height,
       'opacity': paragraphOpacity(render),

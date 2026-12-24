@@ -27,7 +27,15 @@ npm run preview
 
 `npm run build` runs TypeScript checks and creates the production build. Static output is written to `dist/`.
 
-## Presentation
+## Sync the showcase
+
+The landing page displays the manifest and feature screenshots exported by the mobile app. The prescription scan preview covers entry, review, and batch registration with sample data. Feature availability can vary by APK version.
+
+With both repositories checked out side by side, run `npm run sync:showcase` in this repository to refresh `src/generated/showcase.json` and `public/showcase/screens/`. Edit feature order and Korean and English copy in the mobile repository's `test/showcase/showcase_spec.dart`. Capture scenarios live in `test/showcase/showcase_capture_test.dart`.
+
+After a successful mobile APK release, or via the mobile repository's **Sync Web Showcase** manual workflow, CI verifies the website and opens an update PR. Set the mobile repository's `WEB_SYNC_TOKEN` secret with Contents and Pull requests write access to `pillnoteweb`. Merging the PR makes the showcase available for web deployment.
+
+## Previous presentation implementation
 
 Website typography uses role-based `rem` and viewport-based `clamp()` tokens. Headings, body text, buttons, menus, and supporting text scale continuously from mobile to large screens, with body text staying at 16–18px under default font settings. Browser font-size and zoom preferences are respected, while text within app captures retains its original proportions. Download buttons consistently use a single downward arrow.
 
@@ -91,7 +99,6 @@ Detailed capture sources, reproduction code, and image hashes are in [design/cap
 - `src/landing.css`, `src/demoCopy.ts`: New page layout and Korean/English demo copy
 - `src/PhoneFilm.tsx`: Fixed-aspect-ratio phone and scroll-based capture display
 - `src/film.ts`: Reversible capture composition and touch-indicator calculations
-- `src/DoseCheckFeedback.tsx`, `src/feedback.ts`: Dose-check completion and screen-power feedback
 - `src/motion.ts`: Poses for page transitions, list scrolling, popups, and notifications
 - `src/useWeightedScroll.ts`: Previous scroll-control implementation (not used by the current page)
 - `src/playback.ts`: Per-action start/end coordinates, thresholds, and playback durations

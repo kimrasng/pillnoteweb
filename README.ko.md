@@ -27,7 +27,15 @@ npm run preview
 
 `npm run build`는 TypeScript 검사와 프로덕션 빌드를 수행합니다. 정적 빌드 결과는 `dist/`입니다.
 
-## 소개 방식
+## 쇼케이스 동기화
+
+현재 소개 페이지는 모바일에서 생성한 매니페스트와 기능별 화면을 표시합니다. 처방전 스캔은 약 추가, 인식 결과 검토, 일괄 등록의 세 화면으로 확인할 수 있습니다. 쇼케이스에는 예시 데이터가 사용되며, 화면에 소개된 기능은 다운로드 가능한 APK의 버전에 따라 다를 수 있습니다.
+
+두 저장소를 나란히 체크아웃하고 웹에서 `npm run sync:showcase`를 실행하면 `src/generated/showcase.json`과 `public/showcase/screens/`가 갱신됩니다. 기능 순서와 한·영 문구는 모바일의 `test/showcase/showcase_spec.dart`, 재촬영 시나리오는 `test/showcase/showcase_capture_test.dart`에서 관리합니다.
+
+모바일 APK 릴리즈 성공 후 또는 모바일의 **Sync Web Showcase** 수동 실행 시, 워크플로우가 웹을 검증하고 업데이트 PR을 엽니다. 모바일 저장소의 `WEB_SYNC_TOKEN`에 `pillnoteweb`의 Contents 및 Pull requests 쓰기 권한이 필요합니다. 웹 반영은 PR 병합 후 이루어집니다.
+
+## 이전 소개 구현 기록
 
 웹 글자 크기는 역할별 `rem`·뷰포트 기반 `clamp()` 토큰으로 조절합니다. 모바일부터 큰 화면까지 제목·본문·버튼·메뉴·보조 문구가 연속적으로 커지며 본문은 기본 글자 설정에서 16–18px을 유지합니다. 브라우저 기본 글자 크기와 확대 설정을 따르고, 실제 앱 캡처 내부 글자는 원래 비율을 유지합니다. 다운로드 버튼은 아래쪽 화살표 하나로 통일합니다.
 
@@ -91,7 +99,6 @@ npm run preview
 - `src/landing.css`, `src/demoCopy.ts`: 새 화면 배치와 한국어·영어 데모 문구
 - `src/PhoneFilm.tsx`: 비율이 고정된 휴대폰과 스크롤에 맞춘 캡처 표시
 - `src/film.ts`: 되돌릴 수 있는 캡처 합성과 터치 표시 계산
-- `src/DoseCheckFeedback.tsx`, `src/feedback.ts`: 복용 체크 완료와 화면 전원 피드백
 - `src/motion.ts`: 페이지 이동, 목록 스크롤, 팝업·알림 동작의 포즈
 - `src/useWeightedScroll.ts`: 이전 스크롤 제어 구현(현재 페이지에서는 사용하지 않음)
 - `src/playback.ts`: 동작별 시작·완료 좌표, 임계값과 재생 시간

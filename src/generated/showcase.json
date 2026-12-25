@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T16:31:27.606910Z",
+  "generatedAt": "2026-12-25T16:51:29.503729Z",
   "appVersion": "1.0.0",
-  "sourceCommit": "e0a2b5ca28228a9cd6d2a8994fe7de770ce8fcc8",
+  "sourceCommit": "222ff376ba31e8dbb05d3b938c33103ea7311054",
   "viewport": {
     "width": 390,
     "height": 844
@@ -28,9 +28,10 @@
       "steps": [
         {
           "id": "today-home",
-          "kind": "image",
-          "src": "/showcase/screens/today-home.webp",
-          "durationMs": 4200,
+          "kind": "clip",
+          "src": "/showcase/clips/today-home.mp4",
+          "poster": "/showcase/clips/today-home.jpg",
+          "durationMs": 4700,
           "caption": {
             "ko": "오늘의 복용 일정",
             "en": "Today's schedule"
@@ -62,9 +63,10 @@
       "steps": [
         {
           "id": "prescription-entry",
-          "kind": "image",
-          "src": "/showcase/screens/prescription-entry.webp",
-          "durationMs": 3200,
+          "kind": "clip",
+          "src": "/showcase/clips/prescription-entry.mp4",
+          "poster": "/showcase/clips/prescription-entry.jpg",
+          "durationMs": 3600,
           "caption": {
             "ko": "약 추가에서 처방전·약봉투 스캔",
             "en": "Start prescription scan from Add medication"
@@ -72,9 +74,10 @@
         },
         {
           "id": "prescription-review",
-          "kind": "image",
-          "src": "/showcase/screens/prescription-review.webp",
-          "durationMs": 4800,
+          "kind": "clip",
+          "src": "/showcase/clips/prescription-review.mp4",
+          "poster": "/showcase/clips/prescription-review.jpg",
+          "durationMs": 6900,
           "caption": {
             "ko": "인식된 약과 복용 일정 검토",
             "en": "Review recognized drugs and schedules"
@@ -82,9 +85,10 @@
         },
         {
           "id": "prescription-saved",
-          "kind": "image",
-          "src": "/showcase/screens/prescription-saved.webp",
-          "durationMs": 3600,
+          "kind": "clip",
+          "src": "/showcase/clips/prescription-saved.mp4",
+          "poster": "/showcase/clips/prescription-saved.jpg",
+          "durationMs": 5900,
           "caption": {
             "ko": "처방약 그룹으로 한 번에 등록 완료",
             "en": "Saved together as a prescription group"
@@ -112,9 +116,10 @@
       "steps": [
         {
           "id": "add-search",
-          "kind": "image",
-          "src": "/showcase/screens/add-search.webp",
-          "durationMs": 3400,
+          "kind": "clip",
+          "src": "/showcase/clips/add-search.mp4",
+          "poster": "/showcase/clips/add-search.jpg",
+          "durationMs": 5667,
           "caption": {
             "ko": "의약품 이름으로 검색",
             "en": "Search by drug name"
@@ -122,9 +127,10 @@
         },
         {
           "id": "add-drug-info",
-          "kind": "image",
-          "src": "/showcase/screens/add-drug-info.webp",
-          "durationMs": 3600,
+          "kind": "clip",
+          "src": "/showcase/clips/add-drug-info.mp4",
+          "poster": "/showcase/clips/add-drug-info.jpg",
+          "durationMs": 5000,
           "caption": {
             "ko": "효능·복용법·주의사항 확인",
             "en": "Check drug details and guidance"
@@ -132,9 +138,10 @@
         },
         {
           "id": "add-schedule",
-          "kind": "image",
-          "src": "/showcase/screens/add-schedule.webp",
-          "durationMs": 3600,
+          "kind": "clip",
+          "src": "/showcase/clips/add-schedule.mp4",
+          "poster": "/showcase/clips/add-schedule.jpg",
+          "durationMs": 10700,
           "caption": {
             "ko": "복용 시간·기간 설정",
             "en": "Set dose times and duration"
@@ -162,9 +169,10 @@
       "steps": [
         {
           "id": "record-before",
-          "kind": "image",
-          "src": "/showcase/screens/record-before.webp",
-          "durationMs": 3200,
+          "kind": "clip",
+          "src": "/showcase/clips/record-before.mp4",
+          "poster": "/showcase/clips/record-before.jpg",
+          "durationMs": 4300,
           "caption": {
             "ko": "복용 전 오늘의 일정",
             "en": "Scheduled dose before taking"
@@ -172,9 +180,10 @@
         },
         {
           "id": "record-after",
-          "kind": "image",
-          "src": "/showcase/screens/record-after.webp",
-          "durationMs": 3800,
+          "kind": "clip",
+          "src": "/showcase/clips/record-after.mp4",
+          "poster": "/showcase/clips/record-after.jpg",
+          "durationMs": 3600,
           "caption": {
             "ko": "체크 한 번으로 복용 완료",
             "en": "Recorded with a single tap"
@@ -202,9 +211,10 @@
       "steps": [
         {
           "id": "box-list",
-          "kind": "image",
-          "src": "/showcase/screens/box-list.webp",
-          "durationMs": 3600,
+          "kind": "clip",
+          "src": "/showcase/clips/box-list.mp4",
+          "poster": "/showcase/clips/box-list.jpg",
+          "durationMs": 3200,
           "caption": {
             "ko": "등록된 약과 남은 수량",
             "en": "Registered medications and supply"
@@ -212,9 +222,10 @@
         },
         {
           "id": "box-detail",
-          "kind": "image",
-          "src": "/showcase/screens/box-detail.webp",
-          "durationMs": 3800,
+          "kind": "clip",
+          "src": "/showcase/clips/box-detail.mp4",
+          "poster": "/showcase/clips/box-detail.jpg",
+          "durationMs": 4700,
           "caption": {
             "ko": "내 약 상세·수량 관리",
             "en": "Medication detail and supply"
@@ -252,9 +263,10 @@
         },
         {
           "id": "alarm-settings",
-          "kind": "image",
-          "src": "/showcase/screens/alarm-settings.webp",
-          "durationMs": 3800,
+          "kind": "clip",
+          "src": "/showcase/clips/alarm-settings.mp4",
+          "poster": "/showcase/clips/alarm-settings.jpg",
+          "durationMs": 3900,
           "caption": {
             "ko": "앱 내 복용 시간 알림 설정",
             "en": "In-app dose reminder settings"
@@ -282,9 +294,10 @@
       "steps": [
         {
           "id": "guardian-linked",
-          "kind": "image",
-          "src": "/showcase/screens/guardian-linked.webp",
-          "durationMs": 3800,
+          "kind": "clip",
+          "src": "/showcase/clips/guardian-linked.mp4",
+          "poster": "/showcase/clips/guardian-linked.jpg",
+          "durationMs": 4100,
           "caption": {
             "ko": "연결된 보호자 관리",
             "en": "Manage connected caregiver"
@@ -326,9 +339,10 @@
       "steps": [
         {
           "id": "pharmacy-map",
-          "kind": "image",
-          "src": "/showcase/screens/pharmacy-map.webp",
-          "durationMs": 3800,
+          "kind": "clip",
+          "src": "/showcase/clips/pharmacy-map.mp4",
+          "poster": "/showcase/clips/pharmacy-map.jpg",
+          "durationMs": 4200,
           "caption": {
             "ko": "지도에서 주변 약국 검색",
             "en": "Search nearby pharmacies on the map"
@@ -336,9 +350,10 @@
         },
         {
           "id": "pharmacy-detail",
-          "kind": "image",
-          "src": "/showcase/screens/pharmacy-detail.webp",
-          "durationMs": 3800,
+          "kind": "clip",
+          "src": "/showcase/clips/pharmacy-detail.mp4",
+          "poster": "/showcase/clips/pharmacy-detail.jpg",
+          "durationMs": 3600,
           "caption": {
             "ko": "약국 상세 정보·전화·지도 연결",
             "en": "Pharmacy details, call, and map links"

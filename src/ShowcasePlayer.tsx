@@ -274,7 +274,11 @@ export default function ShowcasePlayer({
               </a>
             )}
           </div>
-          <ShowcasePhone feature={activeFeature} stepIndex={stepIndex} />
+          <ShowcasePhone
+            feature={activeFeature}
+            stepIndex={stepIndex}
+            playing={!reducedMotion && visible && pageVisible}
+          />
         </div>
         <div
           ref={chapterList}

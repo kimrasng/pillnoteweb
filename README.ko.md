@@ -31,7 +31,7 @@ npm run preview
 
 현재 소개 페이지는 모바일에서 생성한 매니페스트와 기능별 화면을 표시합니다. 처방전 스캔은 약 추가, 인식 결과 검토, 일괄 등록의 세 화면으로 확인할 수 있습니다. 쇼케이스에는 예시 데이터가 사용되며, 화면에 소개된 기능은 다운로드 가능한 APK의 버전에 따라 다를 수 있습니다.
 
-두 저장소를 나란히 체크아웃하고 웹에서 `npm run sync:showcase`를 실행하면 `src/generated/showcase.json`과 `public/showcase/screens/`가 갱신됩니다. 기능 순서와 한·영 문구는 모바일의 `test/showcase/showcase_spec.dart`, 재촬영 시나리오는 `test/showcase/showcase_capture_test.dart`에서 관리합니다.
+두 저장소를 나란히 체크아웃하고 웹에서 `npm run sync:showcase`를 실행하면 `src/generated/showcase.json`과 `public/showcase/clips/`(`ffmpeg` 필요)가 갱신됩니다. 기능 순서와 한·영 문구는 모바일의 `test/showcase/showcase_spec.dart`, 재촬영 시나리오는 `test/showcase/showcase_capture_test.dart`에서 관리합니다.
 
 모바일 APK 릴리즈 성공 후 또는 모바일의 **Sync Web Showcase** 수동 실행 시, 워크플로우가 웹을 검증하고 업데이트 PR을 엽니다. 모바일 저장소의 `WEB_SYNC_TOKEN`에 `pillnoteweb`의 Contents 및 Pull requests 쓰기 권한이 필요합니다. 웹 반영은 PR 병합 후 이루어집니다.
 

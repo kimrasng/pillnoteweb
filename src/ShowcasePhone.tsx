@@ -1,14 +1,70 @@
+import { useEffect, useRef } from "react";
 import NotificationScreen, { LockWallpaper } from "./NotificationScreen";
 import { useLocale } from "./LocaleProvider";
 import type { ShowcaseFeature, ShowcaseStep } from "./showcase";
 import { useCurrentDate } from "./useCurrentDate";
+
+function ClipVideo({
+  src,
+  poster,
+  alt,
+  current,
+  playing,
+}: {
+  src: string;
+  poster: string;
+  alt: string;
+  current: boolean;
+  playing: boolean;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (!current) {
+      element.pause();
+      element.currentTime = 0;
+      return;
+    }
+    if (!playing) {
+      element.pause();
+      return;
+    }
+    element.play().catch(() => undefined);
+  }, [current, playing]);
+  return (
+    <video
+      ref={video}
+      className="app-capture"
+      src={src}
+      poster={poster}
+      aria-label={current ? alt : undefined}
+      aria-hidden={!current}
+      muted
+      playsInline
+      preload={current ? "auto" : "metadata"}
+    />
+  );
+}
 
 function renderStepSurface(
   step: ShowcaseStep,
   now: Date,
   alt: string,
   visible: boolean,
+  playing: boolean,
 ) {
+  if (step.kind === "clip") {
+    return (
+      <ClipVideo
+        src={step.src}
+        poster={step.poster}
+        alt={alt}
+        current={visible}
+        playing={playing}
+      />
+    );
+  }
   if (step.kind === "notification") {
     const image =
       step.variant === "guardian"
@@ -31,9 +87,11 @@ function renderStepSurface(
 export default function ShowcasePhone({
   feature,
   stepIndex,
+  playing = false,
 }: {
   feature: ShowcaseFeature;
   stepIndex: number;
+  playing?: boolean;
 }) {
   const { locale, copy } = useLocale();
   const now = useCurrentDate();
@@ -83,6 +141,7 @@ export default function ShowcasePhone({
                     now,
                     `${featureLabel} — ${step.caption[locale]}`,
                     isCurrent,
+                    playing,
                   )}
                 </div>
               );

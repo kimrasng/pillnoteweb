@@ -27,6 +27,15 @@ export type ShowcaseImageStep = {
   readonly caption: ShowcaseLocalizedText;
 };
 
+export type ShowcaseClipStep = {
+  readonly id: string;
+  readonly kind: "clip";
+  readonly src: string;
+  readonly poster: string;
+  readonly durationMs: number;
+  readonly caption: ShowcaseLocalizedText;
+};
+
 export type ShowcaseNotificationStep = {
   readonly id: string;
   readonly kind: "notification";
@@ -37,6 +46,7 @@ export type ShowcaseNotificationStep = {
 
 export type ShowcaseStep =
   | ShowcaseImageStep
+  | ShowcaseClipStep
   | ShowcaseNotificationStep;
 
 export type ShowcaseFeature = {
@@ -100,9 +110,12 @@ export function validateShowcaseManifest(manifest: ShowcaseManifest): string[] {
       if (step.durationMs <= 0) {
         errors.push(`Step ${step.id} must have positive durationMs.`);
       }
-      if (step.kind === "image") {
+      if (step.kind === "image" || step.kind === "clip") {
         if (!step.src.startsWith("/")) {
           errors.push(`Step ${step.id} has invalid media path: ${step.src}`);
+        }
+        if (step.kind === "clip" && !step.poster.startsWith("/")) {
+          errors.push(`Step ${step.id} has invalid poster path: ${step.poster}`);
         }
       } else if (
         step.kind === "notification" &&

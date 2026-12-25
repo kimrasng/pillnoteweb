@@ -29,9 +29,9 @@ npm run preview
 
 ## Sync the showcase
 
-The landing page displays the manifest and feature screenshots exported by the mobile app. The prescription scan preview covers entry, review, and batch registration with sample data. Feature availability can vary by APK version.
+The landing page displays the manifest and feature walk-through clips recorded from the real mobile app. The prescription scan preview covers entry, review, and batch registration with sample data. Feature availability can vary by APK version.
 
-With both repositories checked out side by side, run `npm run sync:showcase` in this repository to refresh `src/generated/showcase.json` and `public/showcase/screens/`. Edit feature order and Korean and English copy in the mobile repository's `test/showcase/showcase_spec.dart`. Capture scenarios live in `test/showcase/showcase_capture_test.dart`.
+With both repositories checked out side by side, run `npm run sync:showcase` in this repository to refresh `src/generated/showcase.json` and `public/showcase/clips/` (requires `ffmpeg`). Edit feature order and Korean and English copy in the mobile repository's `test/showcase/showcase_spec.dart`. Capture scenarios live in `test/showcase/showcase_capture_test.dart`.
 
 After a successful mobile APK release, or via the mobile repository's **Sync Web Showcase** manual workflow, CI verifies the website and opens an update PR. Set the mobile repository's `WEB_SYNC_TOKEN` secret with Contents and Pull requests write access to `pillnoteweb`. Merging the PR makes the showcase available for web deployment.
 

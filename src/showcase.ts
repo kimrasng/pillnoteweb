@@ -52,7 +52,6 @@ export type ShowcaseStep =
 export type ShowcaseFeature = {
   readonly id: string;
   readonly statusTime: string;
-  readonly badge?: ShowcaseLocalizedText;
   readonly attribution?: ShowcaseAttribution;
   readonly copy: Readonly<Record<ShowcaseLocale, ShowcaseFeatureCopy>>;
   readonly steps: readonly ShowcaseStep[];

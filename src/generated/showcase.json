@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T21:36:37.442783Z",
+  "generatedAt": "2026-12-26T01:59:17.668453Z",
   "appVersion": "1.0.0",
-  "sourceCommit": "556ac4f54de853fe9615c26f5e0db7721a9eedcf",
+  "sourceCommit": "910939585fd090dac186498bffb65158b9e2a610",
   "viewport": {
     "width": 390,
     "height": 844
@@ -42,10 +42,6 @@
     {
       "id": "prescription",
       "statusTime": "9:41",
-      "badge": {
-        "ko": "NEW",
-        "en": "NEW"
-      },
       "copy": {
         "ko": {
           "label": "처방전 스캔",

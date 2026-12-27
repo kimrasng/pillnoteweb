@@ -300,11 +300,6 @@ export default function ShowcasePlayer({
               onClick={() => selectFeature(index)}
             >
               <LocaleText>{feature.copy[locale].label}</LocaleText>
-              {feature.badge && (
-                <span className="showcase-chapter-badge">
-                  {feature.badge[locale]}
-                </span>
-              )}
             </button>
           ))}
         </div>

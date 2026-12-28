@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T01:59:17.668453Z",
+  "generatedAt": "2026-12-28T13:56:29.629127Z",
   "appVersion": "1.0.0",
-  "sourceCommit": "910939585fd090dac186498bffb65158b9e2a610",
+  "sourceCommit": "5f35e15361b26dec0647d3b1e573808fb3fb0f9c",
   "viewport": {
     "width": 390,
     "height": 844
@@ -31,7 +31,7 @@
           "kind": "clip",
           "src": "/showcase/clips/today-home.mp4",
           "poster": "/showcase/clips/today-home.jpg",
-          "durationMs": 5100,
+          "durationMs": 3600,
           "caption": {
             "ko": "오늘의 복용 일정",
             "en": "Today's schedule"
@@ -173,17 +173,6 @@
             "ko": "체크 한 번으로 복용 완료",
             "en": "Recorded with a single tap"
           }
-        },
-        {
-          "id": "record-stock",
-          "kind": "clip",
-          "src": "/showcase/clips/record-stock.mp4",
-          "poster": "/showcase/clips/record-stock.jpg",
-          "durationMs": 6700,
-          "caption": {
-            "ko": "복용한 만큼 남은 수량 반영",
-            "en": "Remaining supply updates"
-          }
         }
       ]
     },
@@ -221,7 +210,7 @@
           "kind": "clip",
           "src": "/showcase/clips/box-detail.mp4",
           "poster": "/showcase/clips/box-detail.jpg",
-          "durationMs": 5433,
+          "durationMs": 4400,
           "caption": {
             "ko": "내 약 상세·수량 관리",
             "en": "Medication detail and supply"
@@ -262,7 +251,7 @@
           "kind": "clip",
           "src": "/showcase/clips/alarm-settings.mp4",
           "poster": "/showcase/clips/alarm-settings.jpg",
-          "durationMs": 4700,
+          "durationMs": 3600,
           "caption": {
             "ko": "앱 내 복용 시간 알림 설정",
             "en": "In-app dose reminder settings"
@@ -293,7 +282,7 @@
           "kind": "clip",
           "src": "/showcase/clips/guardian-linked.mp4",
           "poster": "/showcase/clips/guardian-linked.jpg",
-          "durationMs": 4967,
+          "durationMs": 3600,
           "caption": {
             "ko": "연결된 보호자 관리",
             "en": "Manage connected caregiver"

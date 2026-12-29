@@ -14,11 +14,6 @@ export type ShowcaseFeatureCopy = {
   readonly detail: string;
 };
 
-export type ShowcaseAttribution = {
-  readonly label: string;
-  readonly url: string;
-};
-
 export type ShowcaseImageStep = {
   readonly id: string;
   readonly kind: "image";
@@ -52,7 +47,6 @@ export type ShowcaseStep =
 export type ShowcaseFeature = {
   readonly id: string;
   readonly statusTime: string;
-  readonly attribution?: ShowcaseAttribution;
   readonly copy: Readonly<Record<ShowcaseLocale, ShowcaseFeatureCopy>>;
   readonly steps: readonly ShowcaseStep[];
 };

@@ -44,11 +44,11 @@ export default function ShowcasePlayer({
   const stage = useRef<HTMLDivElement>(null);
   const chapterList = useRef<HTMLDivElement>(null);
   const chapterIndicator = useRef<HTMLSpanElement>(null);
+  const chapterDrag = useRef<number | null>(null);
   const pickerHintId = useId();
 
   const activeFeature = features[featureIndex] ?? features[0];
   const activeStep = activeFeature.steps[stepIndex] ?? activeFeature.steps[0];
-  const description = activeFeature.copy[locale];
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -134,6 +134,7 @@ export default function ShowcasePlayer({
         `${selected.offsetHeight}px`,
       );
       indicator.dataset.ready = "true";
+      list.dataset.fit = String(list.scrollWidth <= list.clientWidth + 1);
 
       if (list.scrollWidth <= list.clientWidth) return;
       const bounds = list.getBoundingClientRect();
@@ -160,16 +161,44 @@ export default function ShowcasePlayer({
     return () => observer.disconnect();
   }, [featureIndex, locale, reducedMotion]);
 
-  function selectFeature(index: number) {
+  function selectFeature(index: number, scrollIntoView = true) {
     setFeatureIndex(index);
     setStepIndex(0);
     setPaused(true);
-    if (intro && matchMedia("(max-width: 740px)").matches) {
+    if (scrollIntoView && intro && matchMedia("(max-width: 740px)").matches) {
       stage.current?.closest(".tour-showcase")?.scrollIntoView({
         block: "start",
         behavior: "instant",
       });
     }
+  }
+
+  function chapterAt(clientX: number) {
+    const buttons = chapterList.current?.querySelectorAll("button");
+    if (!buttons?.length) return -1;
+    let nearest = 0;
+    let nearestDistance = Infinity;
+    buttons.forEach((button, index) => {
+      const bounds = button.getBoundingClientRect();
+      const distance =
+        clientX < bounds.left
+          ? bounds.left - clientX
+          : clientX > bounds.right
+            ? clientX - bounds.right
+            : 0;
+      if (distance < nearestDistance) {
+        nearest = index;
+        nearestDistance = distance;
+      }
+    });
+    return nearest;
+  }
+
+  function dragChapter(clientX: number) {
+    const index = chapterAt(clientX);
+    if (index < 0 || index === chapterDrag.current) return;
+    chapterDrag.current = index;
+    selectFeature(index, false);
   }
 
   function moveStep(direction: -1 | 1) {
@@ -218,27 +247,47 @@ export default function ShowcasePlayer({
           )}
         </div>
         <div className="tour-scene" ref={stage}>
-          <div className="tour-scene-copy" key={activeFeature.id}>
-            <p className="scene-label">
-              <LocaleText>{description.label}</LocaleText>
-            </p>
-            <p className="showcase-description">
-              <LocaleText>{description.description}</LocaleText>
-            </p>
+          <div className="tour-scene-copy">
+            <div className="showcase-copy-stack">
+              {features.map((feature, index) => {
+                const copy = feature.copy[locale];
+                const active = index === featureIndex;
+                return (
+                  <div
+                    key={feature.id}
+                    className="showcase-copy"
+                    data-active={active}
+                    aria-hidden={!active}
+                  >
+                    <p className="scene-label">
+                      <LocaleText>{copy.label}</LocaleText>
+                    </p>
+                    <p className="showcase-description">
+                      <LocaleText>{copy.description}</LocaleText>
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
             <div className="showcase-step-bar">
               <p className="showcase-step-caption" key={activeStep.id}>
                 <LocaleText>{activeStep.caption[locale]}</LocaleText>
               </p>
               <div className="showcase-step-controls">
-                {activeFeature.steps.length > 1 && (
-                  <div
-                    className="showcase-step-dots"
-                    role="group"
-                    aria-label={
-                      locale === "ko" ? "단계별 화면 선택" : "Select feature step"
-                    }
-                  >
-                    {activeFeature.steps.map((step, index) => (
+                <div
+                  className="showcase-step-dots"
+                  role={activeFeature.steps.length > 1 ? "group" : undefined}
+                  aria-hidden={activeFeature.steps.length > 1 ? undefined : true}
+                  aria-label={
+                    activeFeature.steps.length > 1
+                      ? locale === "ko"
+                        ? "단계별 화면 선택"
+                        : "Select feature step"
+                      : undefined
+                  }
+                >
+                  {activeFeature.steps.length > 1 &&
+                    activeFeature.steps.map((step, index) => (
                       <button
                         key={step.id}
                         type="button"
@@ -253,8 +302,7 @@ export default function ShowcasePlayer({
                         <span aria-hidden="true" />
                       </button>
                     ))}
-                  </div>
-                )}
+                </div>
                 <div className="showcase-step-actions">
                   <button
                     type="button"
@@ -289,16 +337,6 @@ export default function ShowcasePlayer({
                 </div>
               </div>
             </div>
-            {activeFeature.attribution && (
-              <a
-                className="map-credit"
-                href={activeFeature.attribution.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {activeFeature.attribution.label}
-              </a>
-            )}
           </div>
           <ShowcasePhone
             feature={activeFeature}
@@ -312,6 +350,28 @@ export default function ShowcasePlayer({
           role="group"
           aria-label={text.chapters}
           aria-describedby={intro ? pickerHintId : undefined}
+          onPointerDown={(event) => {
+            const list = event.currentTarget;
+            if (list.dataset.fit !== "true") return;
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            if (!(event.target as HTMLElement).closest("button")) return;
+            chapterDrag.current = null;
+            list.setPointerCapture(event.pointerId);
+            dragChapter(event.clientX);
+          }}
+          onPointerMove={(event) => {
+            if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+            dragChapter(event.clientX);
+          }}
+          onPointerUp={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+              event.currentTarget.releasePointerCapture(event.pointerId);
+            }
+            chapterDrag.current = null;
+          }}
+          onPointerCancel={() => {
+            chapterDrag.current = null;
+          }}
         >
           <span
             ref={chapterIndicator}
@@ -323,7 +383,11 @@ export default function ShowcasePlayer({
               key={feature.id}
               type="button"
               aria-pressed={featureIndex === index}
-              onClick={() => selectFeature(index)}
+              onClick={(event) => {
+                if (event.detail === 0 || chapterList.current?.dataset.fit !== "true") {
+                  selectFeature(index);
+                }
+              }}
             >
               <LocaleText>{feature.copy[locale].label}</LocaleText>
             </button>

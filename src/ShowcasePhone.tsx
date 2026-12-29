@@ -25,6 +25,9 @@ function ClipVideo({
 }) {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
+    if (current && video.current) video.current.currentTime = 0;
+  }, [current]);
+  useEffect(() => {
     const element = video.current;
     if (!element) return;
     if (!current) {

@@ -17,7 +17,9 @@ import {
   type ShowcaseManifest,
   type ShowcaseStep,
 } from "./showcase";
+import LiquidGlassFilter from "./LiquidGlassFilter";
 import ShowcasePhone from "./ShowcasePhone";
+import { useGlassLens } from "./useGlassLens";
 
 export default function ShowcasePlayer({
   manifest,
@@ -49,6 +51,13 @@ export default function ShowcasePlayer({
 
   const activeFeature = features[featureIndex] ?? features[0];
   const activeStep = activeFeature.steps[stepIndex] ?? activeFeature.steps[0];
+  const lens = useGlassLens({
+    list: chapterList,
+    lens: chapterIndicator,
+    selectedIndex: featureIndex,
+    reducedMotion,
+    layoutKey: locale,
+  });
 
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -118,25 +127,11 @@ export default function ShowcasePlayer({
 
   useLayoutEffect(() => {
     const list = chapterList.current;
-    const indicator = chapterIndicator.current;
-    if (!list || !indicator) return;
-    const updateIndicator = () => {
+    if (!list) return;
+    const updateList = () => {
       const selected = list.querySelector<HTMLElement>('[aria-pressed="true"]');
-      if (!selected) return;
-      indicator.style.setProperty("--chapter-x", `${selected.offsetLeft}px`);
-      indicator.style.setProperty("--chapter-y", `${selected.offsetTop}px`);
-      indicator.style.setProperty(
-        "--chapter-width",
-        `${selected.offsetWidth}px`,
-      );
-      indicator.style.setProperty(
-        "--chapter-height",
-        `${selected.offsetHeight}px`,
-      );
-      indicator.dataset.ready = "true";
       list.dataset.fit = String(list.scrollWidth <= list.clientWidth + 1);
-
-      if (list.scrollWidth <= list.clientWidth) return;
+      if (!selected || list.scrollWidth <= list.clientWidth) return;
       const bounds = list.getBoundingClientRect();
       const button = selected.getBoundingClientRect();
       const offset =
@@ -152,19 +147,15 @@ export default function ShowcasePlayer({
         });
       }
     };
-    updateIndicator();
-    const observer = new ResizeObserver(updateIndicator);
+    updateList();
+    const observer = new ResizeObserver(updateList);
     observer.observe(list);
-    list
-      .querySelectorAll("button")
-      .forEach((button) => observer.observe(button));
     return () => observer.disconnect();
   }, [featureIndex, locale, reducedMotion]);
 
   function selectFeature(index: number, scrollIntoView = true) {
     setFeatureIndex(index);
     setStepIndex(0);
-    setPaused(true);
     if (scrollIntoView && intro && matchMedia("(max-width: 740px)").matches) {
       stage.current?.closest(".tour-showcase")?.scrollIntoView({
         block: "start",
@@ -208,7 +199,6 @@ export default function ShowcasePlayer({
         : getPrevStepTarget(features, featureIndex, stepIndex);
     setFeatureIndex(target.featureIndex);
     setStepIndex(target.stepIndex);
-    setPaused(true);
   }
 
   return (
@@ -294,10 +284,7 @@ export default function ShowcasePlayer({
                         className="showcase-step-dot"
                         aria-label={step.caption[locale]}
                         aria-pressed={index === stepIndex}
-                        onClick={() => {
-                          setStepIndex(index);
-                          setPaused(true);
-                        }}
+                        onClick={() => setStepIndex(index)}
                       >
                         <span aria-hidden="true" />
                       </button>
@@ -357,10 +344,12 @@ export default function ShowcasePlayer({
             if (!(event.target as HTMLElement).closest("button")) return;
             chapterDrag.current = null;
             list.setPointerCapture(event.pointerId);
+            lens.press(event.clientX);
             dragChapter(event.clientX);
           }}
           onPointerMove={(event) => {
             if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+            lens.move(event.clientX);
             dragChapter(event.clientX);
           }}
           onPointerUp={(event) => {
@@ -368,16 +357,13 @@ export default function ShowcasePlayer({
               event.currentTarget.releasePointerCapture(event.pointerId);
             }
             chapterDrag.current = null;
+            lens.release();
           }}
           onPointerCancel={() => {
             chapterDrag.current = null;
+            lens.release();
           }}
         >
-          <span
-            ref={chapterIndicator}
-            className="tour-chapter-indicator"
-            aria-hidden="true"
-          />
           {features.map((feature, index) => (
             <button
               key={feature.id}
@@ -392,6 +378,12 @@ export default function ShowcasePlayer({
               <LocaleText>{feature.copy[locale].label}</LocaleText>
             </button>
           ))}
+          <span
+            ref={chapterIndicator}
+            className="tour-chapter-indicator"
+            aria-hidden="true"
+          />
+          <LiquidGlassFilter />
         </div>
       </div>
     </div>

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T08:35:22.702243Z",
+  "generatedAt": "2026-12-29T12:48:39.100695Z",
   "appVersion": "1.0.0",
-  "sourceCommit": "6b85518c0b5f7e4dd2dcf95807db3c9cb9326cf3",
+  "sourceCommit": "cf57012bd8f3aaa208c6177af4b6ad2455bdeb8c",
   "viewport": {
     "width": 390,
     "height": 844
@@ -303,10 +303,6 @@
     {
       "id": "pharmacy",
       "statusTime": "9:41",
-      "attribution": {
-        "label": "© OpenStreetMap contributors",
-        "url": "https://www.openstreetmap.org/copyright"
-      },
       "copy": {
         "ko": {
           "label": "주변 약국",

@@ -10,9 +10,12 @@ import {
 import { demoTranslations } from "./demoCopy";
 import { LocaleText, useLocale } from "./LocaleProvider";
 import {
+  POWER_CYCLE_MS,
   getNextStepTarget,
   getPrevStepTarget,
+  needsPowerCycle,
   type ShowcaseManifest,
+  type ShowcaseStep,
 } from "./showcase";
 import ShowcasePhone from "./ShowcasePhone";
 
@@ -33,6 +36,10 @@ export default function ShowcasePlayer({
   const [pageVisible, setPageVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
 
+  const previousStep = useRef<{ featureId: string; step: ShowcaseStep } | null>(
+    null,
+  );
+  const preloaded = useRef(new Map<string, HTMLVideoElement>());
   const container = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const chapterList = useRef<HTMLDivElement>(null);
@@ -64,14 +71,21 @@ export default function ShowcasePlayer({
 
   useEffect(() => {
     if (paused || reducedMotion || !visible || !pageVisible) return;
+    const previous = previousStep.current;
+    const powerCycle =
+      previous?.featureId === activeFeature.id &&
+      needsPowerCycle(previous.step, activeStep)
+        ? POWER_CYCLE_MS
+        : 0;
     const timer = setTimeout(() => {
       const next = getNextStepTarget(features, featureIndex, stepIndex);
       setFeatureIndex(next.featureIndex);
       setStepIndex(next.stepIndex);
-    }, activeStep.durationMs);
+    }, activeStep.durationMs + powerCycle);
     return () => clearTimeout(timer);
   }, [
-    activeStep.durationMs,
+    activeFeature.id,
+    activeStep,
     featureIndex,
     features,
     pageVisible,
@@ -82,11 +96,23 @@ export default function ShowcasePlayer({
   ]);
 
   useEffect(() => {
+    previousStep.current = { featureId: activeFeature.id, step: activeStep };
+  }, [activeFeature.id, activeStep]);
+
+  useEffect(() => {
     const next = getNextStepTarget(features, featureIndex, stepIndex);
     const nextStep = features[next.featureIndex]?.steps[next.stepIndex];
     if (nextStep?.kind === "image") {
       const preload = new Image();
       preload.src = nextStep.src;
+    }
+    if (nextStep?.kind === "clip" && !preloaded.current.has(nextStep.src)) {
+      const preload = document.createElement("video");
+      preload.preload = "auto";
+      preload.muted = true;
+      preload.src = nextStep.src;
+      preload.load();
+      preloaded.current.set(nextStep.src, preload);
     }
   }, [featureIndex, features, stepIndex]);
 

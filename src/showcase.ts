@@ -162,3 +162,15 @@ export function getPrevStepTarget(
   };
 }
 
+
+export const POWER_OFF_MS = 240;
+export const POWER_BLACK_MS = 280;
+export const POWER_ON_MS = 460;
+export const POWER_CYCLE_MS = POWER_OFF_MS + POWER_BLACK_MS;
+
+export function needsPowerCycle(
+  from: ShowcaseStep,
+  to: ShowcaseStep,
+): boolean {
+  return (from.kind === "notification") !== (to.kind === "notification");
+}

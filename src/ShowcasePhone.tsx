@@ -1,7 +1,13 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import NotificationScreen, { LockWallpaper } from "./NotificationScreen";
 import { useLocale } from "./LocaleProvider";
-import type { ShowcaseFeature, ShowcaseStep } from "./showcase";
+import {
+  POWER_BLACK_MS,
+  POWER_OFF_MS,
+  needsPowerCycle,
+  type ShowcaseFeature,
+  type ShowcaseStep,
+} from "./showcase";
 import { useCurrentDate } from "./useCurrentDate";
 
 function ClipVideo({
@@ -23,8 +29,10 @@ function ClipVideo({
     if (!element) return;
     if (!current) {
       element.pause();
-      element.currentTime = 0;
-      return;
+      const reset = setTimeout(() => {
+        element.currentTime = 0;
+      }, 400);
+      return () => clearTimeout(reset);
     }
     if (!playing) {
       element.pause();
@@ -42,7 +50,7 @@ function ClipVideo({
       aria-hidden={!current}
       muted
       playsInline
-      preload={current ? "auto" : "metadata"}
+      preload="auto"
     />
   );
 }
@@ -100,7 +108,34 @@ export default function ShowcasePhone({
     Math.min(stepIndex, feature.steps.length - 1),
   );
   const activeStep = feature.steps[safeStepIndex];
-  const isNotification = activeStep.kind === "notification";
+  const [shown, setShown] = useState({ feature, index: safeStepIndex });
+  const [powered, setPowered] = useState(true);
+
+  useEffect(() => {
+    if (shown.feature === feature && shown.index === safeStepIndex) return;
+    const from = shown.feature.steps[shown.index];
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (
+      reduced ||
+      shown.feature.id !== feature.id ||
+      !needsPowerCycle(from, activeStep)
+    ) {
+      setShown({ feature, index: safeStepIndex });
+      setPowered(true);
+      return;
+    }
+    setPowered(false);
+    const wake = setTimeout(() => {
+      setShown({ feature, index: safeStepIndex });
+      setPowered(true);
+    }, POWER_OFF_MS + POWER_BLACK_MS);
+    return () => clearTimeout(wake);
+  }, [activeStep, feature, safeStepIndex, shown]);
+
+  const shownFeature = shown.feature;
+  const shownIndex = Math.min(shown.index, shownFeature.steps.length - 1);
+  const shownStep = shownFeature.steps[shownIndex];
+  const isNotification = shownStep.kind === "notification";
   const featureLabel = feature.copy[locale].label;
   const stepCaption = activeStep.caption[locale];
   const screenAlt = `${featureLabel} — ${stepCaption}`;
@@ -110,17 +145,17 @@ export default function ShowcasePhone({
       className="phone-film"
       data-feature={feature.id}
       data-step={activeStep.id}
-      aria-label={`${screenAlt} (${isNotification ? copy.notification.example : copy.appScreen})`}
+      aria-label={`${screenAlt} (${activeStep.kind === "notification" ? copy.notification.example : copy.appScreen})`}
     >
       <div className="phone-shell">
         <div className="phone-display">
           <div className="phone-bleed" aria-hidden="true">
             {isNotification ? (
               <LockWallpaper />
-            ) : activeStep.kind === "image" ? (
+            ) : shownStep.kind === "image" ? (
               <img
                 className="app-capture"
-                src={activeStep.src}
+                src={shownStep.src}
                 alt=""
                 draggable={false}
                 decoding="async"
@@ -128,8 +163,8 @@ export default function ShowcasePhone({
             ) : null}
           </div>
           <div className="phone-content">
-            {feature.steps.map((step, index) => {
-              const isCurrent = index === safeStepIndex;
+            {shownFeature.steps.map((step, index) => {
+              const isCurrent = index === shownIndex;
               return (
                 <div
                   key={step.id}
@@ -139,9 +174,9 @@ export default function ShowcasePhone({
                   {renderStepSurface(
                     step,
                     now,
-                    `${featureLabel} — ${step.caption[locale]}`,
+                    `${shownFeature.copy[locale].label} — ${step.caption[locale]}`,
                     isCurrent,
-                    playing,
+                    playing && powered,
                   )}
                 </div>
               );
@@ -151,7 +186,7 @@ export default function ShowcasePhone({
               aria-hidden="true"
             >
               <span style={{ opacity: isNotification ? 0 : 1 }}>
-                {feature.statusTime}
+                {shownFeature.statusTime}
               </span>
               <div className="phone-signals">
                 <span className="phone-bars">
@@ -169,6 +204,11 @@ export default function ShowcasePhone({
               aria-hidden="true"
             />
           </div>
+          <div
+            className="phone-power"
+            data-power={powered ? "on" : "off"}
+            aria-hidden="true"
+          />
         </div>
         <img
           className="phone-device-art"

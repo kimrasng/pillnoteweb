@@ -376,11 +376,35 @@ main#top > .landing-hero {
   inset: 0;
   opacity: 0;
   z-index: 0;
-  transition: opacity 260ms ease;
+  transition: opacity 0ms linear 300ms;
 }
 .showcase-screen-layer.is-current {
   opacity: 1;
   z-index: 2;
+  transition: opacity 240ms ease;
+}
+.demo-player-integrated .phone-content {
+  top: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  transform: none;
+}
+.demo-player-integrated .showcase-screen-layer .app-capture {
+  object-fit: cover;
+}
+.phone-power {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 460ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.phone-power[data-power="off"] {
+  opacity: 1;
+  transition-duration: 240ms;
+  transition-timing-function: ease-in;
 }
 .landing-hero > .demo-player-integrated .phone-film {
   width: min(
@@ -680,6 +704,7 @@ main#top > .about-section {
   .hero-actions .primary-action,
   .download-actions .primary-action,
   .showcase-screen-layer,
+  .phone-power,
   .showcase-step-dot > span {
     transition: none;
   }
